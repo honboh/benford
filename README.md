@@ -1,16 +1,39 @@
-# React + Vite
+# Vizualizace Benfordova zákona
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Webová aplikace v Reactu, která z nahraného CSV spočítá četnost **počátečních číslic** (1–9) a porovná ji s Benfordovým zákonem.
 
-Currently, two official plugins are available:
+**Nasazená aplikace:** _(doplnit odkaz)_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Co aplikace umí
+- vložit CSV přes **copy paste** do textového pole
+- **nahrát CSV soubor**
+- zobrazit **graf** četnosti prvních číslic a porovnat ho s Benfordovým zákonem
+- čísla se berou z **posledního sloupce** CSV (oddělovač čárka nebo středník)
 
-## React Compiler
+## Benfordův zákon
+V mnoha reálných datech začíná číslo na číslici *d* s pravděpodobností:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+P(d) = log10(1 + 1/d)
+```
 
-## Expanding the Oxlint configuration
+| Číslice | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| % | 30,1 | 17,6 | 12,5 | 9,7 | 7,9 | 6,7 | 5,8 | 5,1 | 4,6 |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Testovací data
+`public/populace.csv` – počty obyvatel států světa v letech 1960+ (data Světové banky, převzato z [datasets/population](https://github.com/datasets/population)). Čísla jsou v posledním sloupci **Value**.
+
+## Spuštění
+```
+npm install
+npm run dev
+```
+Aplikace poběží na `http://localhost:5173`.
+
+## Struktura
+- `src/App.jsx` – stránka aplikace (vstup dat a graf)
+- `src/benford.js` – výpočty (první číslice, četnosti, Benfordovy hodnoty)
+
+## Použité technologie
+React + Vite, [Recharts](https://recharts.org) (graf)
