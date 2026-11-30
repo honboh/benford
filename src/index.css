@@ -4,3 +4,11 @@ body {
   background-color: whitesmoke;
   color: black;
 }
+
+h1 {
+  color: royalblue;
+}
+
+h2 {
+  margin-top: 0;
+}

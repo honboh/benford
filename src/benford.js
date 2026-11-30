@@ -14,17 +14,45 @@ function getFirstDigit(text) {
   return null
 }
 
-export function calculate(text) {
+function splitLine(line) {
+  const columns = []
+  let current = ''
+  let inQuotes = false
+
+  for (const char of line.trim()) {
+    if (char == '"') {
+      inQuotes = !inQuotes
+    } else if ((char == ',' || char == ';') && !inQuotes) {
+      columns.push(current)
+      current = ''
+    } else {
+      current = current + char
+    }
+  }
+
+  columns.push(current)
+  return columns
+}
+
+export function getColumnNames(text) {
+  const firstLine = text.split('\n')[0]
+  return splitLine(firstLine)
+}
+
+export function calculate(text, column) {
   const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0]
   let total = 0
 
   const lines = text.split('\n')
 
   for (const line of lines) {
-    const columns = line.replaceAll(';', ',').split(',')
-    const lastColumn = columns[columns.length - 1]
+    const columns = splitLine(line)
 
-    const digit = getFirstDigit(lastColumn)
+    if (column >= columns.length) {
+      continue
+    }
+
+    const digit = getFirstDigit(columns[column])
 
     if (digit != null) {
       counts[digit - 1] = counts[digit - 1] + 1
@@ -44,7 +72,8 @@ export function calculate(text) {
 
     data.push({
       digit: digit,
-      data: Math.round(percent * 10) / 10,
+      count: counts[digit - 1],
+      percent: Math.round(percent * 10) / 10,
       benford: Math.round(benford * 10) / 10,
     })
   }
