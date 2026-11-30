@@ -2,7 +2,7 @@
 
 Webová aplikace v Reactu, která z nahraného CSV spočítá četnost **počátečních číslic** (1–9) a porovná ji s Benfordovým zákonem.
 
-**Nasazená aplikace:** _(doplnit odkaz)_
+**Nasazená aplikace:** https://bohacja23.sps-prosek.cz/4.rocnik/benford/
 
 ## Co aplikace umí
 - vložit CSV přes **copy paste** do textového pole
