@@ -27,7 +27,7 @@ function App() {
   }
 
   async function loadExample() {
-    const response = await fetch('/populace.csv')
+    const response = await fetch('populace.csv')
     const content = await response.text()
     loadText(content)
   }
